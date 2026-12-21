@@ -83,7 +83,7 @@ abstract class BaseAPI
      * @param bool $postAsForm
      * @return ResultWrapper
      */
-    protected static function sendPostRequest(array $data, string $action, float $timeout = null, bool $postAsForm = true)
+    protected static function sendPostRequest(array $data, string $action, ?float $timeout = null, bool $postAsForm = true)
     {
         return self::sendRequestHandler($data, $action, $timeout, true, $postAsForm);
     }
@@ -94,7 +94,7 @@ abstract class BaseAPI
      * @param float|null $timeout
      * @return ResultWrapper
      */
-    protected static function sendGetRequest(array $data, string $action, float $timeout = null)
+    protected static function sendGetRequest(array $data, string $action, ?float $timeout = null)
     {
         return self::sendRequestHandler($data, $action, $timeout, false);
     }
@@ -107,7 +107,7 @@ abstract class BaseAPI
      * @param bool $postAsForm
      * @return ResultWrapper
      */
-    public static function sendRequestHandler(array $data, string $action, float $timeout = null,
+    public static function sendRequestHandler(array $data, string $action, ?float $timeout = null,
                                               bool  $post = true, bool $postAsForm = false): ResultWrapper
     {
         $data = static::dataInterceptor($data);

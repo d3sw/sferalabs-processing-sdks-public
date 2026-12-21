@@ -22,7 +22,7 @@ class ResultWrapper
      * @param ResponseInterface|null $response
      * @param Throwable|null $exception
      */
-    public function __construct(ResponseInterface $response = null, Throwable $exception = null)
+    public function __construct(?ResponseInterface $response = null, ?Throwable $exception = null)
     {
         $this->response = $response;
         $this->exception = $exception;
