@@ -104,8 +104,8 @@ abstract class PSModelAPI extends BaseAPI
         array  $condition = [],
         array  $filters = [],
         array  $params = [],
-        array  $sort = null,
-        string $sortBy = null
+        ?array  $sort = null,
+        ?string $sortBy = null
     ): ResultWrapper
     {
         return self::sendPostRequest([
@@ -154,7 +154,7 @@ abstract class PSModelAPI extends BaseAPI
      * @param array $attributes
      * @return ResultWrapper
      */
-    public static function save(string $model, string $pk = null, array $attributes = []): ResultWrapper
+    public static function save(string $model, ?string $pk = null, array $attributes = []): ResultWrapper
     {
         return self::sendPostRequest([
             'model' => $model,
@@ -200,7 +200,7 @@ abstract class PSModelAPI extends BaseAPI
      * @param array $args
      * @return ResultWrapper
      */
-    public static function modelCall(string $model, string $method, string $pk = null, array $args = []): ResultWrapper
+    public static function modelCall(string $model, string $method, ?string $pk = null, array $args = []): ResultWrapper
     {
         return self::sendPostRequest([
             'model' => $model,

@@ -209,7 +209,7 @@ abstract class ProcessingServersAPI extends BaseAPI
      * @return ResultWrapper
      */
     public static function rasLs(string $remoteServerId, string $path = '/', bool $recursive = true, float $timeout = 20,
-                                 bool   $useTreeCache = false, string $search = null): ResultWrapper
+                                 bool   $useTreeCache = false, ?string $search = null): ResultWrapper
     {
         return self::sendPostRequest([
             'host' => $remoteServerId,
@@ -456,7 +456,7 @@ abstract class ProcessingServersAPI extends BaseAPI
     public static function getExtractedFramesZip(
         string $sourceVideoPath,
         string $sourceVideoHost,
-        string $videoName = null,
+        ?string $videoName = null,
         bool   $searchByVideoName = false,
         float  $timeout = 3
     ): ResultWrapper
@@ -513,7 +513,7 @@ abstract class ProcessingServersAPI extends BaseAPI
      * @param String $taskType = [convert|download]
      * @return ResultWrapper
      */
-    public static function addBatchFileTask(array $taskData, int $processingTaskId = null, string $taskType = 'convert'): ResultWrapper
+    public static function addBatchFileTask(array $taskData, ?int $processingTaskId = null, string $taskType = 'convert'): ResultWrapper
     {
         return self::sendPostRequest(array(
             'taskData' => $taskData,
@@ -557,7 +557,7 @@ abstract class ProcessingServersAPI extends BaseAPI
      * @param mixed $options
      * @return ResultWrapper
      */
-    public static function scriptToDfxp(array $data, string $format, float $frameRate = null, array $options = null): ResultWrapper
+    public static function scriptToDfxp(array $data, string $format, ?float $frameRate = null, ?array $options = null): ResultWrapper
     {
         return self::sendPostRequest(array(
             'data' => $data,
@@ -817,7 +817,7 @@ abstract class ProcessingServersAPI extends BaseAPI
      * @return bool
      * @author: Duong N <duong.nguyen@sferastudios.com>
      */
-    public static function verifyUserIp(string $ip = null): bool
+    public static function verifyUserIp(?string $ip = null): bool
     {
         $result = self::sendPostRequest(array(
             'ip' => static::resolveUserIp(),
